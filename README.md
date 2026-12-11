@@ -1,3 +1,7 @@
+Предварительно скачать датасет cosmetics-events.zip, разахивировать и положить в папку /data в корне проекта
+
+https://drive.google.com/drive/folders/1qqxM0G9j1B1qql0iJzAAR-fBtG03xsuH
+
 # Cosmetics: событийный лог интернет-магазина косметики
 
 ## Контекст
@@ -45,7 +49,9 @@ dtypes = {
     "user_session": "str",
 }
 months = ["2019-Oct", "2019-Nov", "2019-Dec", "2020-Jan", "2020-Feb"]
-df = pd.concat([pd.read_csv(f"data/{m}.csv", dtype=dtypes) for m in months], ignore_index=True)
+df = pd.concat(
+    [pd.read_csv(f"data/{m}.csv", dtype=dtypes) for m in months], ignore_index=True
+)
 df["event_time"] = pd.to_datetime(df["event_time"], format="%Y-%m-%d %H:%M:%S UTC")
 ```
 
